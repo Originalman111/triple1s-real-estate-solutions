@@ -91,6 +91,7 @@
           <a href="#areas" data-i18n="navAreas">Areas Served</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
           <a href="./surplus/" data-i18n="navSurplus">Surplus Funds</a>
+          <a href="./buyers/" data-i18n="navBuyers">Cash Buyers</a>
         </nav>
 
         <div class="nav-actions">
@@ -193,6 +194,22 @@
                 <option value="30-45 days" data-i18n="opt30">30–45 days</option>
                 <option value="60+ days / Flexible" data-i18n="optFlex">Flexible / Just exploring</option>
               </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-ptype" data-i18n="lblPtype">Property Type</label>
+                <select id="f-ptype" name="property_type">
+                  <option value="Single-Family Home">Single-Family Home</option>
+                  <option value="Multi-Family (2-9 Units)">Multi-Family (2–9 Units)</option>
+                  <option value="Vacant Land / Lot">Vacant Land / Lot</option>
+                  <option value="Condo / Townhouse">Condo / Townhouse</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-ask" data-i18n="lblAsk">Target Price (Optional)</label>
+                <input id="f-ask" name="asking_price" type="number" min="0" step="1000" placeholder="e.g. 265000" />
+              </div>
             </div>
 
             <input id="f-honey" type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -1023,6 +1040,8 @@
       const phone = document.getElementById('f-phone').value.trim();
       const email = document.getElementById('f-email').value.trim();
       const timeline = document.getElementById('f-timeline').value;
+      const property_type = document.getElementById('f-ptype')?.value || '';
+      const asking_price = Number(document.getElementById('f-ask')?.value) || 0;
 
       const submitBtn = document.getElementById('submit-btn');
       const prevText = submitBtn.textContent;
@@ -1032,7 +1051,7 @@
       let delivered = false;
       let needsActivation = false;
       let leadId = '';
-      const payload = { addr, zip, condition, name, phone, email, timeline };
+      const payload = { addr, zip, condition, name, phone, email, timeline, property_type, asking_price };
 
       // 1. Sync to live Render CRM (fire-and-forget if sleeping, or immediate if awake) + Web3Forms email
       const crmUrl = (location.hostname.includes('github.io') || location.hostname.includes('triple1globalsolutions.com'))

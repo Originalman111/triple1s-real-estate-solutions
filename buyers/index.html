@@ -96,10 +96,24 @@
                 </select>
               </label>
               <label>
-                <span data-i18n="lbl_max">Max Purchase Price ($) *</span>
-                <input type="number" id="b-max" required value="450000" min="10000" step="5000" />
+                <span data-i18n="lbl_max">Target Price Range *</span>
+                <select id="b-range">
+                  <option value="150000">$50k – $150k (Vacant Land / Entry)</option>
+                  <option value="300000">$150k – $300k (SFH / Light Value-Add)</option>
+                  <option value="500000" selected>$300k – $500k (Core Miami / Broward)</option>
+                  <option value="1000000">$500k – $1M+ (Multi-Family / Luxury)</option>
+                </select>
               </label>
             </div>
+            <label>
+              <span data-i18n="lbl_rehab">Rehab Tolerance</span>
+              <select id="b-rehab">
+                <option value="Light / Cosmetic">Light / Cosmetic Only</option>
+                <option value="Moderate Rehab" selected>Moderate Rehab (Roof / AC / Kitchen)</option>
+                <option value="Heavy / Full Gut">Heavy / Full Gut / Code Violations OK</option>
+                <option value="Teardown / Raw Land">Teardown / Raw Vacant Land</option>
+              </select>
+            </label>
             <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;">
               <input type="checkbox" id="b-pof" style="width:auto;" />
               <span data-i18n="lbl_pof">I have Proof of Funds (POF) ready to close in 14–21 days</span>
@@ -210,8 +224,8 @@
         email: document.getElementById("b-email").value.trim(),
         counties: document.getElementById("b-counties").value.trim(),
         zips: document.getElementById("b-zips").value.trim(),
-        asset_type: document.getElementById("b-type").value,
-        max_price: Number(document.getElementById("b-max").value) || 350000,
+        asset_type: `${document.getElementById("b-type").value} (${document.getElementById("b-rehab").value})`,
+        max_price: Number(document.getElementById("b-range").value) || 350000,
         pof_ready: document.getElementById("b-pof").checked,
         notes: document.getElementById("b-notes").value.trim()
       };
