@@ -216,6 +216,20 @@
               </div>
             </div>
 
+            <fieldset class="contact-preferences">
+              <legend data-i18n="contactPreferences">Optional contact preferences</legend>
+              <label>
+                <input id="f-sms-consent" name="sms_consent" type="checkbox" aria-describedby="sms-disclosure contact-policies" />
+                <span data-i18n="smsConsent">I agree to receive text messages from Triple1s Global, LLC about this property inquiry and a possible offer.</span>
+              </label>
+              <p id="sms-disclosure" data-i18n="smsDisclosure">Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of receiving or accepting an offer.</p>
+              <label>
+                <input id="f-email-consent" name="email_consent" type="checkbox" aria-describedby="contact-policies" />
+                <span data-i18n="emailConsent">I agree to receive email updates from Triple1s Global, LLC about this property inquiry and a possible offer.</span>
+              </label>
+              <p id="contact-policies"><a href="/privacy-policy/" data-i18n="privacyLink">Privacy Policy</a> &middot; <a href="/terms/" data-i18n="termsLink">Terms &amp; Conditions</a></p>
+            </fieldset>
+
             <input id="f-honey" type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <button id="submit-btn" type="submit" class="btn btn--primary btn--full" data-i18n="formBtn">
@@ -223,7 +237,7 @@
             </button>
           </form>
 
-          <p class="form-note" data-i18n="formPrivacy">100% confidential &middot; Zero fees &middot; No obligation to accept</p><p class="form-note">Submitting an inquiry does not enroll you in SMS. <a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms/">Terms &amp; Conditions</a></p>
+          <p class="form-note" data-i18n="formPrivacy">100% confidential &middot; Zero fees &middot; No obligation to accept</p>
 
           <div id="form-result" class="form-result is-hidden" role="status" aria-live="polite"></div>
         </aside>
@@ -691,6 +705,14 @@
         lblName: 'Your Full Name *',
         lblPhone: 'Phone Number *',
         lblEmail: 'Email Address (Optional)',
+        contactPreferences: 'Optional contact preferences',
+        smsConsent: 'I agree to receive text messages from Triple1s Global, LLC about this property inquiry and a possible offer.',
+        smsDisclosure: 'Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of receiving or accepting an offer.',
+        emailConsent: 'I agree to receive email updates from Triple1s Global, LLC about this property inquiry and a possible offer.',
+        privacyLink: 'Privacy Policy',
+        termsLink: 'Terms & Conditions',
+        preferencesError: 'Your contact preferences could not be saved. Please try again.',
+        smsPhoneError: 'Enter a valid US phone number to opt in to text messages.',
         lblTimeline: 'Preferred Closing Timeline',
         optMajor: 'Needs Major Repairs',
         optCosmetic: 'Needs Cosmetic Updates',
@@ -837,6 +859,14 @@
         lblName: 'Su Nombre Completo *',
         lblPhone: 'Número de Teléfono *',
         lblEmail: 'Correo Electrónico (Opcional)',
+        contactPreferences: 'Preferencias de contacto opcionales',
+        smsConsent: 'Acepto recibir mensajes de texto de Triple1s Global, LLC sobre esta consulta y una posible oferta por la propiedad.',
+        smsDisclosure: 'La frecuencia de mensajes varía. Pueden aplicarse cargos por mensajes y datos. Responda HELP para obtener ayuda o STOP para cancelar. Su consentimiento es opcional y no es un requisito para recibir ni aceptar una oferta.',
+        emailConsent: 'Acepto recibir actualizaciones por correo electrónico de Triple1s Global, LLC sobre esta consulta y una posible oferta por la propiedad.',
+        privacyLink: 'Política de privacidad',
+        termsLink: 'Términos y condiciones',
+        preferencesError: 'No se pudieron guardar sus preferencias de contacto. Inténtelo de nuevo.',
+        smsPhoneError: 'Ingrese un número de teléfono válido de EE. UU. para aceptar mensajes de texto.',
         lblTimeline: 'Plazo de Cierre Preferido',
         optMajor: 'Necesita Reparaciones Mayores',
         optCosmetic: 'Necesita Mejoras Cosméticas',
@@ -1050,6 +1080,15 @@
       const timeline = document.getElementById('f-timeline').value;
       const property_type = document.getElementById('f-ptype')?.value || '';
       const asking_price = Number(document.getElementById('f-ask')?.value) || 0;
+      const smsConsent = document.getElementById('f-sms-consent').checked;
+      const emailConsent = document.getElementById('f-email-consent').checked;
+      if (smsConsent && !/^1?[2-9][0-9]{9}$/.test(phone.replace(/\D/g, ''))) {
+        const phoneInput = document.getElementById('f-phone');
+        phoneInput.setCustomValidity(I18N[currentLang].smsPhoneError);
+        phoneInput.reportValidity();
+        phoneInput.setCustomValidity('');
+        return;
+      }
 
       const submitBtn = document.getElementById('submit-btn');
       const prevText = submitBtn.textContent;
@@ -1060,6 +1099,16 @@
       let needsActivation = false;
       let leadId = '';
       const payload = { addr, zip, condition, name, phone, email, timeline, property_type, asking_price };
+      if (smsConsent || emailConsent) {
+        payload.contact_preferences = {
+          submission_id: crypto.randomUUID(),
+          version: 'seller-contact-v1',
+          language: currentLang,
+          sms: smsConsent,
+          email: emailConsent
+        };
+      }
+      let preferencesRecorded = false;
 
       // 1. Sync to live Render CRM (fire-and-forget if sleeping, or immediate if awake) + Web3Forms email
       const crmUrl = (location.hostname.includes('github.io') || location.hostname.includes('triple1globalsolutions.com'))
@@ -1075,6 +1124,7 @@
           const data = await resp.json();
           delivered = true;
           leadId = data.lead_id || '';
+          preferencesRecorded = data.contact_preferences_recorded === true;
         }
       }).catch(() => {});
 
@@ -1142,6 +1192,8 @@
         } catch (_) {}
       }
 
+      if (!delivered || payload.contact_preferences) await crmPromise;
+
       submitBtn.disabled = false;
       submitBtn.textContent = prevText;
 
@@ -1162,7 +1214,10 @@
       res.classList.remove('is-hidden');
 
       if (delivered) {
-        document.getElementById('cash-offer-form').reset();
+        if (!(smsConsent || emailConsent) || preferencesRecorded) {
+          document.getElementById('cash-offer-form').reset();
+          document.getElementById('f-email').required = false;
+        }
         if (currentLang === 'es') {
           res.innerHTML = `
             <div class="form-result-title">Solicitud Enviada${leadId ? ` (#${escHtml(leadId)})` : ''} &mdash; ${escHtml(addr)} (${escHtml(zip)})</div>
@@ -1206,8 +1261,16 @@
           `;
         }
       }
+      if ((smsConsent || emailConsent) && !preferencesRecorded) {
+        const warning = document.createElement('p');
+        warning.textContent = I18N[currentLang].preferencesError;
+        res.append(warning);
+      }
     }
 
+    document.getElementById('f-email-consent').addEventListener('change', (event) => {
+      document.getElementById('f-email').required = event.currentTarget.checked;
+    });
     updateCalculator();
   </script>
 </body>
