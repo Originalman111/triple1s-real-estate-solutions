@@ -265,6 +265,47 @@ select {
   font-size: 15px;
 }
 
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.back-link:hover {
+  background: var(--bg-sand);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.back-link--light {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(223, 192, 138, 0.45);
+  color: #FFFFFF;
+}
+
+.back-link--light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold-light);
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    Hero Section
    ========================================================================== */
