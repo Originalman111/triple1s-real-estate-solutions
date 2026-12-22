@@ -97,13 +97,8 @@
                 </select>
               </label>
               <label>
-                <span data-i18n="lbl_max">Target Price Range *</span>
-                <select id="b-range">
-                  <option value="150000">$50k – $150k (Vacant Land / Entry)</option>
-                  <option value="300000">$150k – $300k (SFH / Light Value-Add)</option>
-                  <option value="500000" selected>$300k – $500k (Core Miami / Broward)</option>
-                  <option value="1000000">$500k – $1M+ (Multi-Family / Luxury)</option>
-                </select>
+                <span data-i18n="lbl_max">Max Purchase Price ($) *</span>
+                <input type="number" id="b-range" required min="1000" step="500" placeholder="e.g. 30000 or 250000" />
               </label>
             </div>
             <label>
@@ -211,6 +206,31 @@
       });
     }
 
+    const buyerQuery = new URLSearchParams(window.location.search);
+    (function prefillBuyerForm() {
+      const setVal = (id, key) => {
+        const val = (buyerQuery.get(key) || "").trim();
+        const el = document.getElementById(id);
+        if (el && val) el.value = val;
+      };
+      setVal("b-name", "name");
+      setVal("b-company", "company");
+      setVal("b-phone", "phone");
+      setVal("b-email", "email");
+      setVal("b-counties", "county");
+      setVal("b-zips", "zip");
+      const maxVal = Number(buyerQuery.get("max") || "");
+      if (maxVal > 0 && document.getElementById("b-range")) {
+        document.getElementById("b-range").value = String(maxVal);
+      }
+      if ((buyerQuery.get("type") || "").toLowerCase() === "land") {
+        const typeEl = document.getElementById("b-type");
+        const rehabEl = document.getElementById("b-rehab");
+        if (typeEl) typeEl.value = "Vacant Land / Infill Lots";
+        if (rehabEl) rehabEl.value = "Teardown / Raw Land";
+      }
+    })();
+
     async function submitBuyerForm(e) {
       e.preventDefault();
       const btn = document.getElementById("b-submit");
@@ -219,6 +239,7 @@
       msg.textContent = currentLang === "es" ? "Enviando criterios..." : "Submitting your buy-box...";
 
       const payload = {
+        buyer_id: (buyerQuery.get("ref") || "").trim(),
         name: document.getElementById("b-name").value.trim(),
         company: document.getElementById("b-company").value.trim(),
         phone: document.getElementById("b-phone").value.trim(),
@@ -226,7 +247,7 @@
         counties: document.getElementById("b-counties").value.trim(),
         zips: document.getElementById("b-zips").value.trim(),
         asset_type: `${document.getElementById("b-type").value} (${document.getElementById("b-rehab").value})`,
-        max_price: Number(document.getElementById("b-range").value) || 350000,
+        max_price: Number(document.getElementById("b-range").value) || 0,
         pof_ready: document.getElementById("b-pof").checked,
         notes: document.getElementById("b-notes").value.trim()
       };
