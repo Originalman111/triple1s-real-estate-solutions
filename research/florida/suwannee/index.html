@@ -64,6 +64,20 @@
     .cp-compare-label { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
     .cp-compare-track { height: 14px; background: #EFEAE0; border-radius: 999px; overflow: hidden; }
     .cp-compare-fill { display: block; height: 100%; border-radius: 999px; }
+    .cp-q-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .cp-q-badge { font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--gold-tint); border: 1px solid #E5D4B3; color: var(--gold-dark); }
+    .cp-q-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; margin: 14px 0 18px; }
+    @media (max-width: 600px) { .cp-q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cp-q-col { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .cp-q-val { font-size: 0.94rem; font-weight: 700; color: var(--navy); }
+    .cp-q-track { width: 100%; max-width: 90px; height: 84px; background: #EFEAE0; border-radius: 7px 7px 4px 4px; display: flex; align-items: flex-end; overflow: hidden; }
+    .cp-q-fill { display: block; width: 100%; background: var(--gold); border-radius: 5px 5px 0 0; }
+    .cp-q-lbl { font-size: 0.85rem; color: var(--navy); }
+    .cp-q-sub { font-size: 0.75rem; color: var(--slate); }
+    .cp-q-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .cp-q-table th, .cp-q-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    .cp-q-table th:first-child, .cp-q-table td:first-child { text-align: left; }
+    .cp-q-table thead th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); background: var(--bg-ivory); }
     .cp-prov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .cp-prov-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.84rem; }
     .cp-hash { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.73rem; background: #EFEAE0; color: var(--slate); padding: 6px 8px; border-radius: 4px; word-break: break-all; margin: 6px 0 8px; }
@@ -161,6 +175,30 @@
           <div class="cp-compare-track"><span class="cp-compare-fill" style="width:57.4%;background:#64748B"></span></div>
           <strong class="num" style="text-align:right;color:var(--slate)">$25,815</strong>
         </div>
+      </section>
+
+      <section class="rx-panel rx-section" aria-labelledby="quarterly-heading">
+        <div class="cp-q-head">
+          <div>
+            <p class="rx-kicker">2025 seasonality &middot; reconciled to annual total (397)</p>
+            <h2 id="quarterly-heading" style="margin:0">Suwannee County quarterly activity (Q1&ndash;Q4)</h2>
+          </div>
+          <span class="cp-q-badge num">+25.8% Q4 vs Q1</span>
+        </div>
+        <div class="cp-q-grid" role="img" aria-label="Suwannee County 2025 screened sales by quarter: Q1 89, Q2 104, Q3 92, Q4 112.">
+          <div class="cp-q-col"><span class="cp-q-val num">89</span><div class="cp-q-track" aria-hidden="true"><span class="cp-q-fill" style="height:79.5%"></span></div><strong class="cp-q-lbl">Q1</strong><span class="cp-q-sub num">Jan–Mar &middot; $55,000</span></div><div class="cp-q-col"><span class="cp-q-val num">104</span><div class="cp-q-track" aria-hidden="true"><span class="cp-q-fill" style="height:92.9%"></span></div><strong class="cp-q-lbl">Q2</strong><span class="cp-q-sub num">Apr–Jun &middot; $46,450</span></div><div class="cp-q-col"><span class="cp-q-val num">92</span><div class="cp-q-track" aria-hidden="true"><span class="cp-q-fill" style="height:82.1%"></span></div><strong class="cp-q-lbl">Q3</strong><span class="cp-q-sub num">Jul–Sep &middot; $43,000</span></div><div class="cp-q-col"><span class="cp-q-val num">112</span><div class="cp-q-track" aria-hidden="true"><span class="cp-q-fill" style="height:100.0%"></span></div><strong class="cp-q-lbl">Q4</strong><span class="cp-q-sub num">Oct–Dec &middot; $41,750</span></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="cp-q-table">
+            <thead>
+              <tr><th>Quarter</th><th>Screened Sales</th><th>Annual Share</th><th>Distinct Parcels</th><th>Median Sale</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Q1 2025</strong> <span style="color:var(--slate)">(Jan–Mar)</span></td><td class="num">89</td><td class="num">22.4%</td><td class="num">87</td><td class="num">$55,000</td></tr><tr><td><strong>Q2 2025</strong> <span style="color:var(--slate)">(Apr–Jun)</span></td><td class="num">104</td><td class="num">26.2%</td><td class="num">98</td><td class="num">$46,450</td></tr><tr><td><strong>Q3 2025</strong> <span style="color:var(--slate)">(Jul–Sep)</span></td><td class="num">92</td><td class="num">23.2%</td><td class="num">89</td><td class="num">$43,000</td></tr><tr><td><strong>Q4 2025</strong> <span style="color:var(--slate)">(Oct–Dec)</span></td><td class="num">112</td><td class="num">28.2%</td><td class="num">108</td><td class="num">$41,750</td></tr>
+            </tbody>
+          </table>
+        </div>
+        
       </section>
 
       <section class="rx-section" aria-labelledby="prov-heading">
