@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /deal/
+Disallow: /docs
+Disallow: /redoc
+Disallow: /openapi.json
 
 User-agent: OAI-SearchBot
 Allow: /
