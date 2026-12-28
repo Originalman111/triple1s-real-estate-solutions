@@ -799,8 +799,8 @@
     <div class="container obs-header-inner">
       <a class="obs-brand" href="/">Triple1s Real Estate Solutions</a>
       <nav class="obs-nav-links" aria-label="Primary">
-        <a class="obs-hide-sm" href="#observatory">Observatory</a>
-        <a class="obs-hide-sm" href="#county-table-section">All 67 Counties</a>
+        <a class="obs-hide-sm" href="/research/florida/">67 Counties</a>
+        <a class="obs-hide-sm" href="/research/calculator/">Calculator</a>
         <a class="obs-hide-sm" href="/research/methodology/">Methodology</a>
         <a class="obs-btn obs-btn--outline" href="/#offer-form" style="padding:7px 14px;font-size:0.84rem">Request evaluation</a>
       </nav>
@@ -822,7 +822,9 @@
         </div>
         <div class="obs-actions">
           <a class="obs-btn obs-btn--gold" href="#observatory">Explore interactive data</a>
-          <a class="obs-btn obs-btn--ghost" href="/research/data/florida-2026f-2025.csv" download>Download CSV (36.8 KB)</a>
+          <a class="obs-btn obs-btn--ghost" href="/research/calculator/">Net-Proceeds Calculator</a>
+          <a class="obs-btn obs-btn--ghost" href="/research/florida/">67 County Pages</a>
+          <a class="obs-btn obs-btn--ghost" href="/research/data/florida-2026f-2025.csv" download>CSV (36.8 KB)</a>
           <a class="obs-btn obs-btn--ghost" href="/research/data/florida-2026f-2025.json" download>Download JSON (82.7 KB)</a>
         </div>
       </div>
@@ -1034,6 +1036,7 @@
           </div>
           <div id="ins-metrics" class="obs-detail-metrics"></div>
           <div id="ins-prov" class="obs-prov-grid"></div>
+          <div id="ins-links" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px"></div>
           <p class="obs-withheld-note"><strong>Withheld for this county:</strong> <code>buyer_concentration</code> (pending verified buyer identities) and <code>turnover_proxy</code> (pending historical inventory denominator). Sale-to-assessed ratio compares two county medians &mdash; it is <em>not</em> paired-parcel appreciation.</p>
         </article>
       </section>
@@ -1284,6 +1287,7 @@
       const insTitleEl = document.getElementById('ins-title');
       const insMetricsEl = document.getElementById('ins-metrics');
       const insProvEl = document.getElementById('ins-prov');
+      const insLinksEl = document.getElementById('ins-links');
       const table = document.getElementById('county-table');
       const tbody = table.tBodies[0];
       const sortStatus = document.getElementById('sort-status');
@@ -1327,6 +1331,15 @@
           ['NAL (Assessment Roll)', c.nalRows, c.nalSha, c.nalUrl],
           ['SDF (Sales Data File)', c.sdfRows, c.sdfSha, c.sdfUrl],
         ];
+        const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const fullPageLink = makeEl('a', 'obs-btn obs-btn--outline', `Open ${c.name} County page →`);
+        fullPageLink.href = `/research/florida/${slug}/`;
+        fullPageLink.style.cssText = 'padding:7px 13px;font-size:0.82rem';
+        const calcLink = makeEl('a', 'obs-btn obs-btn--outline', `Model ${c.name} in Calculator →`);
+        calcLink.href = `/research/calculator/?county=${c.code}`;
+        calcLink.style.cssText = 'padding:7px 13px;font-size:0.82rem';
+        insLinksEl.replaceChildren(fullPageLink, calcLink);
+
         insProvEl.replaceChildren(...archives.map(([label, rows, sha, url]) => {
           const card = makeEl('div', 'obs-prov-card');
           const header = makeEl('div');

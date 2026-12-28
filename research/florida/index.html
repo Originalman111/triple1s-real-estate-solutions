@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All 67 Florida Counties — Vacant Land Research Directory | Triple1s</title>
+  <meta name="description" content="Browse county-by-county vacant residential land data for all 67 Florida counties, built from SHA-256 verified Florida DOR 2026F archives." />
+  <link rel="canonical" href="https://triple1globalsolutions.com/research/florida/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F223D'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23DFC08A' stroke-width='2' stroke-opacity='0.45'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='25' fill='%23DFC08A'%3E111%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    
+  html { scroll-padding-top: 84px; }
+  section[id] { scroll-margin-top: 84px; }
+  .rx-header { background: var(--bg-white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .rx-header-inner { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 14px; }
+  .rx-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+  .rx-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.88rem; font-weight: 600; color: var(--slate); }
+  .rx-nav a:hover { color: var(--navy); }
+  @media (max-width: 680px) { .rx-nav .rx-hide-sm { display: none; } }
+  .rx-hero { background: linear-gradient(155deg, #091629 0%, #0F223D 62%, #152D50 100%); color: #F8FAFC; padding: 48px 0 54px; border-bottom: 1px solid rgba(223,192,138,0.22); }
+  .rx-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin: 0 0 6px; }
+  .rx-hero .rx-kicker { color: var(--gold-light); }
+  .rx-hero h1 { font-family: var(--font-display); font-size: clamp(1.95rem, 3.8vw, 2.9rem); font-weight: 600; line-height: 1.13; color: #FFFFFF; margin: 10px 0 14px; max-width: 820px; letter-spacing: -0.02em; }
+  .rx-hero p { font-size: 1.03rem; line-height: 1.6; color: #CBD5E1; max-width: 720px; margin: 0; }
+  .rx-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.84rem; color: #CBD5E1; margin-bottom: 14px; }
+  .rx-crumbs a { color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(223,192,138,0.45); text-underline-offset: 3px; }
+  .rx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .rx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: background var(--transition), border-color var(--transition); }
+  .rx-btn--gold { background: var(--gold-light); color: var(--navy-deep); }
+  .rx-btn--gold:hover { background: #EAD2A6; }
+  .rx-btn--ghost { background: rgba(255,255,255,0.06); color: #F8FAFC; border-color: rgba(255,255,255,0.26); }
+  .rx-btn--ghost:hover { background: rgba(255,255,255,0.14); }
+  .rx-btn--outline { background: var(--bg-white); color: var(--navy); border-color: var(--border-strong); }
+  .rx-btn--outline:hover { border-color: var(--navy); background: var(--gold-tint); }
+  .rx-main { padding: 36px 0 64px; }
+  .rx-panel { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-card); }
+  .rx-section { margin: 36px 0; }
+  .rx-section h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); color: var(--navy); margin: 0 0 12px; font-weight: 600; letter-spacing: -0.015em; }
+  .rx-link { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .rx-link:hover { color: var(--gold-dark); }
+  .rx-footer { border-top: 1px solid var(--border); padding: 24px 0; margin-top: 40px; font-size: 0.86rem; color: var(--slate); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .rx-cta { background: var(--navy); color: #F8FAFC; border-radius: var(--radius-lg); padding: 28px 32px; margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+  .rx-cta h2 { font-family: var(--font-display); color: #FFFFFF; margin: 0 0 6px; font-size: 1.45rem; }
+  .rx-cta p { margin: 0; color: #CBD5E1; max-width: 600px; font-size: 0.92rem; }
+
+    .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
+    .dir-card { display: block; background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; transition: border-color var(--transition), background var(--transition); }
+    .dir-card:hover { border-color: var(--gold); background: var(--gold-tint); }
+    .dir-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .dir-head strong { color: var(--navy); font-size: 0.98rem; }
+    .dir-head span { font-size: 0.74rem; font-weight: 700; color: var(--gold-dark); background: var(--gold-tint); padding: 2px 7px; border-radius: 999px; }
+    .dir-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 0.8rem; color: var(--slate); }
+  </style>
+</head>
+<body>
+  <header class="rx-header">
+  <div class="container rx-header-inner">
+    <a class="rx-brand" href="/">Triple1s Real Estate Solutions</a>
+    <nav class="rx-nav" aria-label="Primary">
+      <a class="rx-hide-sm" href="/research/">Observatory</a>
+      <a class="rx-hide-sm" href="/research/florida/" style="color:var(--navy)">67 Counties</a>
+      <a class="rx-hide-sm" href="/research/calculator/">Calculator</a>
+      <a class="rx-hide-sm" href="/research/methodology/">Methodology</a>
+      <a class="rx-btn rx-btn--outline" href="/#offer-form" style="padding:7px 14px;font-size:0.84rem">Request evaluation</a>
+    </nav>
+  </div>
+</header>
+  <main>
+    <section class="rx-hero">
+      <div class="container">
+        <nav class="rx-crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/research/">Observatory</a><span>/</span>
+          <span>Florida Counties</span>
+        </nav>
+        <p class="rx-kicker">FL DOR 2026F &middot; Validated 2026-12-28</p>
+        <h1>All 67 Florida County Land Reports</h1>
+        <p>Select any county to inspect its statewide rankings, vacant residential inventory, screened 2025 sales, Florida benchmark comparison, and official SHA-256 archive links. Badge shows sales-volume rank (#1&ndash;#67).</p>
+        <div class="rx-actions">
+          <a class="rx-btn rx-btn--gold" href="/research/">Interactive Observatory</a>
+          <a class="rx-btn rx-btn--ghost" href="/research/calculator/">Net-Proceeds Calculator</a>
+        </div>
+      </div>
+    </section>
+    <div class="container rx-main">
+      <div class="dir-grid">
+        <a class="dir-card" href="/research/florida/alachua/"><div class="dir-head"><strong>Alachua</strong><span>#40</span></div><div class="dir-meta num"><span>9,376 vacant</span><span>177 sales</span><span>$97,800 med.</span><span>2.79&times;</span></div></a>
+<a class="dir-card" href="/research/florida/baker/"><div class="dir-head"><strong>Baker</strong><span>#64</span></div><div class="dir-meta num"><span>1,580 vacant</span><span>24 sales</span><span>$116,750 med.</span><span>4.67&times;</span></div></a>
+<a class="dir-card" href="/research/florida/bay/"><div class="dir-head"><strong>Bay</strong><span>#13</span></div><div class="dir-meta num"><span>21,167 vacant</span><span>635 sales</span><span>$65,000 med.</span><span>1.53&times;</span></div></a>
+<a class="dir-card" href="/research/florida/bradford/"><div class="dir-head"><strong>Bradford</strong><span>#60</span></div><div class="dir-meta num"><span>2,934 vacant</span><span>56 sales</span><span>$44,500 med.</span><span>2.47&times;</span></div></a>
+<a class="dir-card" href="/research/florida/brevard/"><div class="dir-head"><strong>Brevard</strong><span>#7</span></div><div class="dir-meta num"><span>48,577 vacant</span><span>1,272 sales</span><span>$41,000 med.</span><span>1.46&times;</span></div></a>
+<a class="dir-card" href="/research/florida/broward/"><div class="dir-head"><strong>Broward</strong><span>#42</span></div><div class="dir-meta num"><span>7,653 vacant</span><span>166 sales</span><span>$600,000 med.</span><span>4.25&times;</span></div></a>
+<a class="dir-card" href="/research/florida/calhoun/"><div class="dir-head"><strong>Calhoun</strong><span>#65</span></div><div class="dir-meta num"><span>3,230 vacant</span><span>18 sales</span><span>$64,950 med.</span><span>7.64&times;</span></div></a>
+<a class="dir-card" href="/research/florida/charlotte/"><div class="dir-head"><strong>Charlotte</strong><span>#4</span></div><div class="dir-meta num"><span>88,022 vacant</span><span>2,069 sales</span><span>$20,000 med.</span><span>1.31&times;</span></div></a>
+<a class="dir-card" href="/research/florida/citrus/"><div class="dir-head"><strong>Citrus</strong><span>#3</span></div><div class="dir-meta num"><span>54,620 vacant</span><span>2,152 sales</span><span>$22,250 med.</span><span>1.46&times;</span></div></a>
+<a class="dir-card" href="/research/florida/clay/"><div class="dir-head"><strong>Clay</strong><span>#33</span></div><div class="dir-meta num"><span>13,459 vacant</span><span>258 sales</span><span>$40,000 med.</span><span>0.80&times;</span></div></a>
+<a class="dir-card" href="/research/florida/collier/"><div class="dir-head"><strong>Collier</strong><span>#14</span></div><div class="dir-meta num"><span>15,981 vacant</span><span>625 sales</span><span>$165,000 med.</span><span>1.76&times;</span></div></a>
+<a class="dir-card" href="/research/florida/columbia/"><div class="dir-head"><strong>Columbia</strong><span>#44</span></div><div class="dir-meta num"><span>4,297 vacant</span><span>145 sales</span><span>$46,000 med.</span><span>1.92&times;</span></div></a>
+<a class="dir-card" href="/research/florida/desoto/"><div class="dir-head"><strong>DeSoto</strong><span>#54</span></div><div class="dir-meta num"><span>3,793 vacant</span><span>94 sales</span><span>$70,000 med.</span><span>4.67&times;</span></div></a>
+<a class="dir-card" href="/research/florida/dixie/"><div class="dir-head"><strong>Dixie</strong><span>#37</span></div><div class="dir-meta num"><span>5,698 vacant</span><span>193 sales</span><span>$40,000 med.</span><span>2.29&times;</span></div></a>
+<a class="dir-card" href="/research/florida/duval/"><div class="dir-head"><strong>Duval</strong><span>#29</span></div><div class="dir-meta num"><span>20,314 vacant</span><span>324 sales</span><span>$85,000 med.</span><span>1.77&times;</span></div></a>
+<a class="dir-card" href="/research/florida/escambia/"><div class="dir-head"><strong>Escambia</strong><span>#32</span></div><div class="dir-meta num"><span>15,913 vacant</span><span>267 sales</span><span>$55,000 med.</span><span>2.40&times;</span></div></a>
+<a class="dir-card" href="/research/florida/flagler/"><div class="dir-head"><strong>Flagler</strong><span>#16</span></div><div class="dir-meta num"><span>17,182 vacant</span><span>588 sales</span><span>$72,000 med.</span><span>1.27&times;</span></div></a>
+<a class="dir-card" href="/research/florida/franklin/"><div class="dir-head"><strong>Franklin</strong><span>#35</span></div><div class="dir-meta num"><span>6,596 vacant</span><span>228 sales</span><span>$50,500 med.</span><span>1.19&times;</span></div></a>
+<a class="dir-card" href="/research/florida/gadsden/"><div class="dir-head"><strong>Gadsden</strong><span>#58</span></div><div class="dir-meta num"><span>5,024 vacant</span><span>71 sales</span><span>$20,000 med.</span><span>1.35&times;</span></div></a>
+<a class="dir-card" href="/research/florida/gilchrist/"><div class="dir-head"><strong>Gilchrist</strong><span>#53</span></div><div class="dir-meta num"><span>2,745 vacant</span><span>95 sales</span><span>$41,000 med.</span><span>2.41&times;</span></div></a>
+<a class="dir-card" href="/research/florida/glades/"><div class="dir-head"><strong>Glades</strong><span>#59</span></div><div class="dir-meta num"><span>2,812 vacant</span><span>64 sales</span><span>$27,750 med.</span><span>1.46&times;</span></div></a>
+<a class="dir-card" href="/research/florida/gulf/"><div class="dir-head"><strong>Gulf</strong><span>#39</span></div><div class="dir-meta num"><span>7,330 vacant</span><span>180 sales</span><span>$100,000 med.</span><span>1.82&times;</span></div></a>
+<a class="dir-card" href="/research/florida/hamilton/"><div class="dir-head"><strong>Hamilton</strong><span>#51</span></div><div class="dir-meta num"><span>4,506 vacant</span><span>108 sales</span><span>$21,000 med.</span><span>1.78&times;</span></div></a>
+<a class="dir-card" href="/research/florida/hardee/"><div class="dir-head"><strong>Hardee</strong><span>#52</span></div><div class="dir-meta num"><span>2,046 vacant</span><span>103 sales</span><span>$90,000 med.</span><span>2.42&times;</span></div></a>
+<a class="dir-card" href="/research/florida/hendry/"><div class="dir-head"><strong>Hendry</strong><span>#25</span></div><div class="dir-meta num"><span>14,804 vacant</span><span>359 sales</span><span>$45,000 med.</span><span>2.14&times;</span></div></a>
+<a class="dir-card" href="/research/florida/hernando/"><div class="dir-head"><strong>Hernando</strong><span>#9</span></div><div class="dir-meta num"><span>20,051 vacant</span><span>918 sales</span><span>$42,000 med.</span><span>1.46&times;</span></div></a>
+<a class="dir-card" href="/research/florida/highlands/"><div class="dir-head"><strong>Highlands</strong><span>#5</span></div><div class="dir-meta num"><span>50,797 vacant</span><span>1,339 sales</span><span>$15,000 med.</span><span>1.67&times;</span></div></a>
+<a class="dir-card" href="/research/florida/hillsborough/"><div class="dir-head"><strong>Hillsborough</strong><span>#21</span></div><div class="dir-meta num"><span>23,779 vacant</span><span>431 sales</span><span>$155,000 med.</span><span>2.48&times;</span></div></a>
+<a class="dir-card" href="/research/florida/holmes/"><div class="dir-head"><strong>Holmes</strong><span>#61</span></div><div class="dir-meta num"><span>2,602 vacant</span><span>42 sales</span><span>$18,250 med.</span><span>1.80&times;</span></div></a>
+<a class="dir-card" href="/research/florida/indian-river/"><div class="dir-head"><strong>Indian River</strong><span>#31</span></div><div class="dir-meta num"><span>8,291 vacant</span><span>293 sales</span><span>$70,000 med.</span><span>1.65&times;</span></div></a>
+<a class="dir-card" href="/research/florida/jackson/"><div class="dir-head"><strong>Jackson</strong><span>#30</span></div><div class="dir-meta num"><span>14,096 vacant</span><span>298 sales</span><span>$13,800 med.</span><span>1.59&times;</span></div></a>
+<a class="dir-card" href="/research/florida/jefferson/"><div class="dir-head"><strong>Jefferson</strong><span>#63</span></div><div class="dir-meta num"><span>1,931 vacant</span><span>28 sales</span><span>$77,450 med.</span><span>2.82&times;</span></div></a>
+<a class="dir-card" href="/research/florida/lafayette/"><div class="dir-head"><strong>Lafayette</strong><span>#62</span></div><div class="dir-meta num"><span>1,594 vacant</span><span>33 sales</span><span>$20,000 med.</span><span>1.23&times;</span></div></a>
+<a class="dir-card" href="/research/florida/lake/"><div class="dir-head"><strong>Lake</strong><span>#15</span></div><div class="dir-meta num"><span>25,644 vacant</span><span>598 sales</span><span>$110,000 med.</span><span>2.17&times;</span></div></a>
+<a class="dir-card" href="/research/florida/lee/"><div class="dir-head"><strong>Lee</strong><span>#1</span></div><div class="dir-meta num"><span>123,487 vacant</span><span>6,209 sales</span><span>$30,000 med.</span><span>1.24&times;</span></div></a>
+<a class="dir-card" href="/research/florida/leon/"><div class="dir-head"><strong>Leon</strong><span>#45</span></div><div class="dir-meta num"><span>9,393 vacant</span><span>143 sales</span><span>$75,000 med.</span><span>3.75&times;</span></div></a>
+<a class="dir-card" href="/research/florida/levy/"><div class="dir-head"><strong>Levy</strong><span>#12</span></div><div class="dir-meta num"><span>18,891 vacant</span><span>692 sales</span><span>$20,000 med.</span><span>1.33&times;</span></div></a>
+<a class="dir-card" href="/research/florida/liberty/"><div class="dir-head"><strong>Liberty</strong><span>#66</span></div><div class="dir-meta num"><span>999 vacant</span><span>15 sales</span><span>$50,000 med.</span><span>7.66&times;</span></div></a>
+<a class="dir-card" href="/research/florida/madison/"><div class="dir-head"><strong>Madison</strong><span>#57</span></div><div class="dir-meta num"><span>4,148 vacant</span><span>73 sales</span><span>$40,000 med.</span><span>2.14&times;</span></div></a>
+<a class="dir-card" href="/research/florida/manatee/"><div class="dir-head"><strong>Manatee</strong><span>#46</span></div><div class="dir-meta num"><span>25,115 vacant</span><span>141 sales</span><span>$237,000 med.</span><span>3.95&times;</span></div></a>
+<a class="dir-card" href="/research/florida/marion/"><div class="dir-head"><strong>Marion</strong><span>#2</span></div><div class="dir-meta num"><span>78,568 vacant</span><span>3,184 sales</span><span>$29,000 med.</span><span>1.41&times;</span></div></a>
+<a class="dir-card" href="/research/florida/martin/"><div class="dir-head"><strong>Martin</strong><span>#55</span></div><div class="dir-meta num"><span>5,207 vacant</span><span>83 sales</span><span>$530,000 med.</span><span>9.97&times;</span></div></a>
+<a class="dir-card" href="/research/florida/miami-dade/"><div class="dir-head"><strong>Miami-Dade</strong><span>#50</span></div><div class="dir-meta num"><span>22,253 vacant</span><span>109 sales</span><span>$500,000 med.</span><span>16.23&times;</span></div></a>
+<a class="dir-card" href="/research/florida/monroe/"><div class="dir-head"><strong>Monroe</strong><span>#56</span></div><div class="dir-meta num"><span>5,988 vacant</span><span>76 sales</span><span>$302,250 med.</span><span>1.58&times;</span></div></a>
+<a class="dir-card" href="/research/florida/nassau/"><div class="dir-head"><strong>Nassau</strong><span>#41</span></div><div class="dir-meta num"><span>8,614 vacant</span><span>175 sales</span><span>$155,000 med.</span><span>3.22&times;</span></div></a>
+<a class="dir-card" href="/research/florida/okaloosa/"><div class="dir-head"><strong>Okaloosa</strong><span>#49</span></div><div class="dir-meta num"><span>10,180 vacant</span><span>125 sales</span><span>$69,000 med.</span><span>2.24&times;</span></div></a>
+<a class="dir-card" href="/research/florida/okeechobee/"><div class="dir-head"><strong>Okeechobee</strong><span>#18</span></div><div class="dir-meta num"><span>11,817 vacant</span><span>470 sales</span><span>$25,000 med.</span><span>1.39&times;</span></div></a>
+<a class="dir-card" href="/research/florida/orange/"><div class="dir-head"><strong>Orange</strong><span>#20</span></div><div class="dir-meta num"><span>22,144 vacant</span><span>437 sales</span><span>$115,000 med.</span><span>1.80&times;</span></div></a>
+<a class="dir-card" href="/research/florida/osceola/"><div class="dir-head"><strong>Osceola</strong><span>#34</span></div><div class="dir-meta num"><span>28,836 vacant</span><span>244 sales</span><span>$100,000 med.</span><span>5.00&times;</span></div></a>
+<a class="dir-card" href="/research/florida/palm-beach/"><div class="dir-head"><strong>Palm Beach</strong><span>#27</span></div><div class="dir-meta num"><span>15,056 vacant</span><span>348 sales</span><span>$552,500 med.</span><span>3.68&times;</span></div></a>
+<a class="dir-card" href="/research/florida/pasco/"><div class="dir-head"><strong>Pasco</strong><span>#26</span></div><div class="dir-meta num"><span>36,910 vacant</span><span>352 sales</span><span>$67,250 med.</span><span>2.27&times;</span></div></a>
+<a class="dir-card" href="/research/florida/pinellas/"><div class="dir-head"><strong>Pinellas</strong><span>#36</span></div><div class="dir-meta num"><span>9,855 vacant</span><span>196 sales</span><span>$217,500 med.</span><span>2.00&times;</span></div></a>
+<a class="dir-card" href="/research/florida/polk/"><div class="dir-head"><strong>Polk</strong><span>#10</span></div><div class="dir-meta num"><span>50,386 vacant</span><span>878 sales</span><span>$39,950 med.</span><span>1.21&times;</span></div></a>
+<a class="dir-card" href="/research/florida/putnam/"><div class="dir-head"><strong>Putnam</strong><span>#6</span></div><div class="dir-meta num"><span>51,650 vacant</span><span>1,291 sales</span><span>$8,500 med.</span><span>1.78&times;</span></div></a>
+<a class="dir-card" href="/research/florida/saint-johns/"><div class="dir-head"><strong>Saint Johns</strong><span>#22</span></div><div class="dir-meta num"><span>14,426 vacant</span><span>423 sales</span><span>$102,000 med.</span><span>1.20&times;</span></div></a>
+<a class="dir-card" href="/research/florida/saint-lucie/"><div class="dir-head"><strong>Saint Lucie</strong><span>#17</span></div><div class="dir-meta num"><span>20,365 vacant</span><span>554 sales</span><span>$135,000 med.</span><span>2.48&times;</span></div></a>
+<a class="dir-card" href="/research/florida/santa-rosa/"><div class="dir-head"><strong>Santa Rosa</strong><span>#19</span></div><div class="dir-meta num"><span>19,120 vacant</span><span>454 sales</span><span>$90,000 med.</span><span>2.91&times;</span></div></a>
+<a class="dir-card" href="/research/florida/sarasota/"><div class="dir-head"><strong>Sarasota</strong><span>#8</span></div><div class="dir-meta num"><span>47,885 vacant</span><span>1,008 sales</span><span>$20,000 med.</span><span>1.32&times;</span></div></a>
+<a class="dir-card" href="/research/florida/seminole/"><div class="dir-head"><strong>Seminole</strong><span>#48</span></div><div class="dir-meta num"><span>5,934 vacant</span><span>131 sales</span><span>$95,000 med.</span><span>1.58&times;</span></div></a>
+<a class="dir-card" href="/research/florida/sumter/"><div class="dir-head"><strong>Sumter</strong><span>#47</span></div><div class="dir-meta num"><span>10,628 vacant</span><span>132 sales</span><span>$103,000 med.</span><span>6.78&times;</span></div></a>
+<a class="dir-card" href="/research/florida/suwannee/"><div class="dir-head"><strong>Suwannee</strong><span>#24</span></div><div class="dir-meta num"><span>9,451 vacant</span><span>397 sales</span><span>$45,000 med.</span><span>1.74&times;</span></div></a>
+<a class="dir-card" href="/research/florida/taylor/"><div class="dir-head"><strong>Taylor</strong><span>#43</span></div><div class="dir-meta num"><span>5,436 vacant</span><span>151 sales</span><span>$75,000 med.</span><span>2.34&times;</span></div></a>
+<a class="dir-card" href="/research/florida/union/"><div class="dir-head"><strong>Union</strong><span>#67</span></div><div class="dir-meta num"><span>678 vacant</span><span>8 sales</span><span>$48,450 med.</span><span>2.87&times;</span></div></a>
+<a class="dir-card" href="/research/florida/volusia/"><div class="dir-head"><strong>Volusia</strong><span>#23</span></div><div class="dir-meta num"><span>37,751 vacant</span><span>398 sales</span><span>$70,000 med.</span><span>6.12&times;</span></div></a>
+<a class="dir-card" href="/research/florida/wakulla/"><div class="dir-head"><strong>Wakulla</strong><span>#38</span></div><div class="dir-meta num"><span>7,090 vacant</span><span>182 sales</span><span>$22,000 med.</span><span>1.47&times;</span></div></a>
+<a class="dir-card" href="/research/florida/walton/"><div class="dir-head"><strong>Walton</strong><span>#11</span></div><div class="dir-meta num"><span>20,635 vacant</span><span>833 sales</span><span>$119,900 med.</span><span>3.00&times;</span></div></a>
+<a class="dir-card" href="/research/florida/washington/"><div class="dir-head"><strong>Washington</strong><span>#28</span></div><div class="dir-meta num"><span>27,845 vacant</span><span>327 sales</span><span>$12,000 med.</span><span>2.00&times;</span></div></a>
+      </div>
+      <footer class="rx-footer">
+  <span>Triple1s Global, LLC &middot; Prospective property buyer, not an independent appraiser.</span>
+  <span>
+    <a class="rx-link" href="/">Home</a> &middot;
+    <a class="rx-link" href="/research/">Observatory</a> &middot;
+    <a class="rx-link" href="/research/florida/">All 67 Counties</a> &middot;
+    <a class="rx-link" href="/research/calculator/">Calculator</a> &middot;
+    <a class="rx-link" href="/privacy-policy/">Privacy</a> &middot;
+    <a class="rx-link" href="tel:+17276588266">(727) 658-8266</a>
+  </span>
+</footer>
+    </div>
+  </main>
+</body>
+</html>
