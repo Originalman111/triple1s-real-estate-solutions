@@ -326,7 +326,8 @@
 
       if (WEB3FORMS_ACCESS_KEY) {
         try {
-          const w3 = {
+          const attr = window.t1sAttribution ? window.t1sAttribution() : {};
+          const w3 = Object.assign({
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: `Surplus Funds Audit Request: ${county} Case ${case_num}`,
             from_name: 'Triple1s Surplus Recovery',
@@ -338,7 +339,7 @@
             'Owner / Heir Name': name,
             'Phone': phone,
             'Email': email || 'Not provided'
-          };
+          }, attr);
           if (email) w3.replyto = email;
           const resp = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
@@ -364,5 +365,6 @@
       }
     }
   </script>
+  <script src="/assets/utm.js"></script>
 </body>
 </html>

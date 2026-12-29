@@ -11,6 +11,9 @@
   <meta property="og:url" content="https://triple1globalsolutions.com/" />
   <meta property="og:image" content="https://triple1globalsolutions.com/assets/miami-home-hero.jpg" />
   <link rel="canonical" href="https://triple1globalsolutions.com/" />
+  <link rel="alternate" hreflang="en" href="https://triple1globalsolutions.com/" />
+  <link rel="alternate" hreflang="es" href="https://triple1globalsolutions.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://triple1globalsolutions.com/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F223D'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23DFC08A' stroke-width='2' stroke-opacity='0.45'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='25' fill='%23DFC08A'%3E111%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -646,7 +649,10 @@
           <div class="footer-sub" data-i18n="footerDiv">A Division of Triple1s Global, LLC &middot; Miami-Dade &amp; Broward Counties, FL</div>
         </div>
         <div class="footer-links">
+          <a href="./first-look/">First Look Feed</a>
+          <a href="./research/">FL Observatory</a>
           <a href="./surplus/" data-i18n="footerSurplus">Surplus Funds Recovery</a>
+          <a href="./es/" lang="es" hreflang="es">Español</a>
           <a href="/sms-consent/">SMS Consent</a>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms &amp; Conditions</a>
@@ -1098,7 +1104,9 @@
       let delivered = false;
       let needsActivation = false;
       let leadId = '';
-      const payload = { addr, zip, condition, name, phone, email, timeline, property_type, asking_price };
+      const attr = window.t1sAttribution ? window.t1sAttribution() : {};
+      const attrTag = window.t1sAttributionTag ? window.t1sAttributionTag() : '';
+      const payload = { addr, zip, condition, name, phone, email, timeline, property_type, asking_price, notes: attrTag };
       if (smsConsent || emailConsent) {
         payload.contact_preferences = {
           submission_id: crypto.randomUUID(),
@@ -1131,7 +1139,7 @@
       // 2. Always send via Web3Forms to info@triple1global.com as well
       if (WEB3FORMS_ACCESS_KEY) {
         try {
-          const w3Payload = {
+          const w3Payload = Object.assign({
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: `New Cash Offer Request: ${addr} (${zip})`,
             from_name: 'Triple1s Real Estate Website',
@@ -1143,7 +1151,7 @@
             'Phone': phone,
             'Email': email || 'Not provided',
             'Closing Timeline': timeline
-          };
+          }, attr);
           if (email) w3Payload.replyto = email;
 
           const resp = await fetch('https://api.web3forms.com/submit', {
@@ -1273,5 +1281,6 @@
     });
     updateCalculator();
   </script>
+  <script src="/assets/utm.js"></script>
 </body>
 </html>

@@ -23,6 +23,7 @@
       </a>
       <nav class="main-nav">
         <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../first-look/">First Look</a>
         <a href="../surplus/" data-i18n="nav_surplus">Surplus Recovery</a>
         <a href="#buybox-form" class="btn btn-sm btn-primary" data-i18n="nav_cta">Submit Buy-Box</a>
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">ES</button>
@@ -238,6 +239,9 @@
       btn.disabled = true;
       msg.textContent = currentLang === "es" ? "Enviando criterios..." : "Submitting your buy-box...";
 
+      const attr = window.t1sAttribution ? window.t1sAttribution() : {};
+      const attrTag = window.t1sAttributionTag ? window.t1sAttributionTag() : "";
+      const rawNotes = document.getElementById("b-notes").value.trim();
       const payload = {
         buyer_id: (buyerQuery.get("ref") || "").trim(),
         name: document.getElementById("b-name").value.trim(),
@@ -249,7 +253,7 @@
         asset_type: `${document.getElementById("b-type").value} (${document.getElementById("b-rehab").value})`,
         max_price: Number(document.getElementById("b-range").value) || 0,
         pof_ready: document.getElementById("b-pof").checked,
-        notes: document.getElementById("b-notes").value.trim()
+        notes: [rawNotes, attrTag].filter(Boolean).join(" ")
       };
 
       try {
@@ -257,11 +261,11 @@
           fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
+            body: JSON.stringify(Object.assign({
               access_key: "5b92cf90-9b7e-44e0-bfd4-05929513a20d",
               subject: `New VIP Cash Buyer Buy-Box: ${payload.company || payload.name}`,
               ...payload
-            })
+            }, attr))
           }),
           fetch("https://triple1s-wholesale-suite.onrender.com/api/buyer-lead", {
             method: "POST",
@@ -289,5 +293,6 @@
       }
     }
   </script>
+  <script src="/assets/utm.js"></script>
 </body>
 </html>
