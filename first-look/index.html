@@ -174,7 +174,7 @@
         <h2 id="fl-form-heading" style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;color:#0f223d;margin:0 0 0.35rem">Choose your market</h2>
         <p class="fl-hint" style="margin:0 0 1.15rem">Takes 45 seconds. We confirm county seat availability within 1 business day.</p>
 
-        <form id="first-look-form" aria-labelledby="fl-form-heading" method="POST" action="https://api.web3forms.com/submit">
+        <form id="first-look-form" aria-labelledby="fl-form-heading" method="POST" action="https://triple1s-wholesale-suite.onrender.com/api/first-look-inquiry">
           <div class="fl-field">
             <label for="fl-company">Company / Builder Name <span aria-hidden="true">*</span></label>
             <input type="text" id="fl-company" name="company" autocomplete="organization" required enterkeyhint="next" />
@@ -297,6 +297,11 @@
             <span id="fl-zips-help" class="fl-hint">Tell us your max purchase price or build criteria so we prioritize matching markets.</span>
           </div>
 
+          <div class="fl-check" style="margin-bottom:1rem">
+            <input type="checkbox" id="fl-email-opt-in" name="email_opt_in" />
+            <label for="fl-email-opt-in">Email me a First Look sample and one follow-up from Triple1s Global, LLC when my market opens. Optional. Unsubscribe anytime.</label>
+          </div>
+          <noscript>Enable JavaScript to submit or use the contact details below.</noscript>
           <button id="fl-wait" type="submit" class="btn btn--primary" style="width:100%;min-height:48px" hidden>Join the Waitlist &rarr;</button>
           <button id="fl-submit" type="submit" class="btn btn--primary" style="width:100%;min-height:48px;font-size:1rem">Request a Founding Seat &rarr;</button>
           <p id="fl-msg" class="fl-status" role="status" aria-live="polite"></p>
@@ -370,6 +375,8 @@
         company: company,
         phone: phone,
         email: email,
+        email_opt_in: document.getElementById('fl-email-opt-in').checked,
+        consent_version: 'first-look-email-v1',
         submission_id: requestId ||= crypto.randomUUID(),
         market: market,
         vertical: vertical,
