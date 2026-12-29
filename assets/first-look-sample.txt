@@ -1,0 +1,27 @@
+TRIPLE1S GLOBAL, LLC    /    FIRST LOOK    /    SAMPLE
+Broward County, Florida     •     Vacant infill land
+Fictional example only. No property or owner is identified.
+
+Record         SAMPLE-001
+Location       ZIP 330XX (illustrative)
+Lot size       5,900 square feet
+Screening      Vacant, no structure recorded, above size threshold
+Owner signal   Out-of-state mailing address
+Parcel ID      [redacted]
+Owner details  [redacted]
+Map            [redacted]
+Open checks    Confirm road access, utilities, zoning, wetlands and title.
+
+Record         SAMPLE-002
+Location       ZIP 333XX
+Lot size       7,500 square feet
+Screening      Vacant, no structure recorded, above size threshold
+Owner signal   Absentee owner
+Parcel ID      [redacted]
+Owner details  [redacted]
+Map            [redacted]
+Open checks    Verify setbacks, flood zone, deed restrictions and title.
+
+Reply with record IDs during the 72-hour subscriber window.
+The first eligible confirmed claim reserves outreach within the group.
+Up to two claims per week. Independently verify all property information.

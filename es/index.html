@@ -157,7 +157,7 @@
         <form id="es-seller-form" aria-labelledby="es-form-heading" method="POST" action="https://api.web3forms.com/submit">
           <div class="es-field">
             <label for="es-addr">Dirección o Número de Parcela (Folio / APN) <span aria-hidden="true">*</span></label>
-            <input type="text" id="es-addr" name="addr" autocomplete="street-address" required enterkeyhint="next" />
+            <input type="text" minlength="3" id="es-addr" name="addr" autocomplete="street-address" required enterkeyhint="next" />
           </div>
           <div class="es-field">
             <label for="es-zip">Ciudad / Código Postal (ZIP) <span aria-hidden="true">*</span></label>
@@ -187,26 +187,45 @@
           </div>
           <div class="es-field">
             <label for="es-phone">Teléfono <span aria-hidden="true">*</span></label>
-            <input type="tel" id="es-phone" name="phone" autocomplete="tel" required enterkeyhint="next" />
+            <input type="tel" minlength="7" id="es-phone" name="phone" autocomplete="tel" required enterkeyhint="next" />
           </div>
           <div class="es-field">
-            <label for="es-email">Correo electrónico (opcional)</label>
+            <label for="es-email">Correo electrónico (obligatorio si elige correo)</label>
             <input type="email" id="es-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" />
           </div>
 
+          <div class="es-field">
+            <label for="es-timeline">¿Cuándo le gustaría vender?</label>
+            <select id="es-timeline" required>
+              <option value="">Seleccione una opción</option>
+              <option value="ASAP (14-21 days)">Lo antes posible (14 a 21 días)</option>
+              <option value="30-60 days">En 30 a 60 días</option>
+              <option value="90+ days">En 90 días o más</option>
+              <option value="Undecided">Aún no lo sé</option>
+            </select>
+          </div>
+          <div class="es-field">
+            <label for="es-preferred">¿Cómo prefiere que le respondamos?</label>
+            <select id="es-preferred">
+              <option value="either">Llamada o correo electrónico</option>
+              <option value="phone">Llamada telefónica</option>
+              <option value="email">Correo electrónico</option>
+            </select>
+          </div>
           <div class="es-check">
             <input type="checkbox" id="es-sms" name="sms_consent" />
-            <label for="es-sms">Acepto recibir mensajes SMS de seguimiento sobre esta consulta (opcional; responda STOP para cancelar). Ver <a href="/sms-consent/">Consentimiento SMS</a>.</label>
+            <label for="es-sms">Acepto recibir mensajes SMS de seguimiento sobre esta consulta (opcional; responda STOP para cancelar). Ver <a href="/sms-consent/#es">Consentimiento SMS</a>.</label>
           </div>
           <div class="es-check">
             <input type="checkbox" id="es-email-opt" name="email_consent" />
             <label for="es-email-opt">Acepto recibir actualizaciones por correo electrónico sobre mi consulta (opcional).</label>
           </div>
 
+          <p class="es-hint">El consentimiento es opcional y no se requiere para solicitar ni aceptar una oferta. La frecuencia de mensajes varía. Pueden aplicarse cargos por mensajes y datos. Responda HELP para obtener ayuda o STOP para cancelar. Consulte nuestra <a href="/privacy-policy/#es">política de privacidad</a> y los <a href="/terms/">términos en inglés</a>.</p>
           <button id="es-submit" type="submit" class="btn btn--primary" style="width:100%;min-height:48px;font-size:1rem;margin-top:0.65rem">Recibir mi oferta gratis &rarr;</button>
           <p id="es-msg" class="es-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="es-hint" style="margin:0.75rem 0 0">O llame al <a href="tel:+17276588266">(727) 658-8266</a> &middot; <a href="/privacy-policy/">Privacidad</a></p>
+        <p class="es-hint" style="margin:0.75rem 0 0">O llame al <a href="tel:+17276588266">(727) 658-8266</a> &middot; <a href="/privacy-policy/#es">Privacidad</a></p>
       </aside>
     </div>
   </main>
@@ -218,8 +237,8 @@
         <a href="/buyers/">Compradores</a>
         <a href="/first-look/">First Look</a>
         <a href="/surplus/">Fondos Excedentes</a>
-        <a href="/sms-consent/">Consentimiento SMS</a>
-        <a href="/privacy-policy/">Política de Privacidad</a>
+        <a href="/sms-consent/#es">Consentimiento SMS</a>
+        <a href="/privacy-policy/#es">Política de Privacidad</a>
         <a href="/terms/">Términos</a>
       </div>
       <p class="footer-disclosure">Triple1s Global, LLC (dba Triple1s Real Estate Solutions) actúa estrictamente como comprador principal o cedente contractual; no somos una agencia de corretaje ni abogados. Todos los cierres se efectúan mediante compañías de título licenciadas o abogados de cierre.</p>
@@ -228,9 +247,20 @@
 
   <script src="/assets/utm.js"></script>
   <script>
+    const field = id => document.getElementById('es-' + id);
+    let submissionId;
+    function validateContact() {
+      const email = field('email'), phone = field('phone');
+      email.required = field('email-opt').checked || field('preferred').value === 'email';
+      email.setCustomValidity(email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value) ? 'Ingrese un correo válido.' : '');
+      phone.setCustomValidity(field('sms').checked && !/^1?[2-9]\d{9}$/.test(phone.value.replace(/\D/g,'')) ? 'Ingrese un teléfono válido de EE. UU. para recibir SMS.' : '');
+    }
+    field('seller-form').addEventListener('input', () => { submissionId = null; validateContact(); });
+    field('seller-form').addEventListener('reset', () => { submissionId = null; queueMicrotask(validateContact); });
     document.getElementById('es-seller-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       var form = e.currentTarget;
+      validateContact();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
@@ -260,14 +290,16 @@
         name: name,
         phone: phone,
         email: email,
-        timeline: 'ASAP (14-21 days)',
+        timeline: field('timeline').value,
+        preferred_contact: field('preferred').value,
+        source_page: '/es/',
         property_type: property_type,
         asking_price: 0,
         notes: ('[Spanish Page /es/] ' + attrTag).trim()
       };
       if (sms || emailOpt) {
         payload.contact_preferences = {
-          submission_id: (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+          submission_id: submissionId ||= crypto.randomUUID(),
           version: 'seller-contact-v1',
           language: 'es',
           sms: sms,
@@ -296,11 +328,20 @@
               'Seller Name': name,
               'Phone': phone,
               'Email': email || 'No proporcionado',
-              'Language': 'es'
+              'Language': 'es', 'Timeline': payload.timeline, 'Preferred contact': payload.preferred_contact
             }, attr))
           })
         ]);
         var ok = (results[0].status === 'fulfilled' && results[0].value.ok) || (results[1].status === 'fulfilled' && results[1].value.ok);
+        if (payload.contact_preferences) {
+          const saved = results[0].status === 'fulfilled' && results[0].value.ok &&
+            (await results[0].value.json()).contact_preferences_recorded === true;
+          if (!saved) {
+            msg.style.color = '#b91c1c';
+            msg.textContent = (ok ? 'Recibimos su consulta. ' : '') + 'No pudimos confirmar sus preferencias. Revise sus datos e inténtelo de nuevo.';
+            return;
+          }
+        }
         if (ok) {
           msg.style.color = '#0b6e4f';
           msg.textContent = '¡Gracias, ' + name + '! Recibimos su solicitud y le contactaremos en español en menos de 24 horas.';
