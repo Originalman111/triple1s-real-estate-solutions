@@ -28,8 +28,10 @@
     .fl-pill--wait { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
     .fl-section { margin: 2.5rem 0 0; }
     .fl-section h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.55rem; color: #0f223d; margin: 0 0 0.75rem; }
-    .fl-markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
-    .fl-market { border: 1px solid #d5dde7; border-radius: 12px; padding: 1rem; background: #fff; }
+    .fl-markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-rows: 1fr; gap: 0.9rem; margin-top: 1rem; }
+    .fl-market { border: 1px solid #d5dde7; border-radius: 12px; padding: 1rem; background: #fff; height: 100%; box-sizing: border-box; }
+    .fl-wrap p a, .fl-wrap li a { color: #0b5d44; text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+    .fl-wrap p a:hover, .fl-wrap li a:hover { color: #0f223d; }
     .fl-market--live { border-color: #0b6e4f; background: #f6fbf9; }
     .fl-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.5rem; border-radius: 6px; margin-bottom: 0.4rem; }
     .fl-badge--live { background: #0b6e4f; color: #fff; }
